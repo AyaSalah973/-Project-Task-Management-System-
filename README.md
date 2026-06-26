@@ -1,468 +1,506 @@
-# Project Management API
+# 🚀 Project Management API
 
-A **production-ready RESTful API** for managing projects and tasks, built with **Node.js**, **Express**, **TypeScript**, and **PostgreSQL**. This API provides secure authentication using **JWT**, role-based access control, and full CRUD operations with advanced filtering, pagination, and sorting capabilities.
+A backend **Project & Task Management REST API** built with **Node.js, Express, TypeScript, PostgreSQL, and TypeORM**.
 
-The project follows **layered architecture** (Routes → Controllers → Services → Models) to ensure clean separation of concerns, maintainability, and scalability.
-
---
-
-## ✨ Features
-
-### 🔐 Authentication & Authorization
-- ✅ **User Registration** - Create new accounts with hashed passwords (bcrypt)
-- ✅ **User Login** - Receive JWT access token
-- ✅ **JWT Protection** - All endpoints (except login/register) require valid token
-- ✅ **Role-Based Access Control** - Admin and Member roles with different permissions
-  - **Admin**: View, update, and delete any project
-  - **Member**: View, update, and delete only their own projects/tasks
-
-### 📁 Projects
-- ✅ **Create Project** - Title, description, status (active/inactive/archived)
-- ✅ **Get All Projects** - Paginated, filterable by status, sortable by any field
-- ✅ **Get Single Project** - Retrieve project by ID
-- ✅ **Update Project** - Modify project details
-- ✅ **Delete Project** - Remove project (Admin: any, Member: own only)
-
-### 📝 Tasks
-- ✅ **Create Task** - Under a specific project with title, description, status, priority, due date
-- ✅ **Get All Tasks** - Paginated, filterable by status and priority, sortable
-- ✅ **Get Single Task** - Retrieve task by ID
-- ✅ **Update Task** - Modify task details (including status: Pending/In Progress/Done)
-- ✅ **Delete Task** - Remove task 
-
-### 🛠️ Technical Features
-- ✅ **Layered Architecture** - Routes → Controllers → Services → Models
-- ✅ **Input Validation** - Using Zod schemas
-- ✅ **Error Handling** - Custom ApiError with proper HTTP status codes
-- ✅ **Password Encryption** - bcrypt for secure password storage
-- ✅ **Database Migrations** - TypeORM migrations for schema management
-- ✅ **Data Seeding** - Seed default users (Admin and Member)
-- ✅ **Pagination** - Page and limit query parameters
-- ✅ **Filtering** - Filter by status, priority, etc.
-- ✅ **Sorting** - Sort by any field (ASC/DESC)
-- ✅ **Unit Tests** - Jest + Supertest (100% passing)
-- ✅ **Docker Support** - Dockerfile and docker-compose.yml
-- ✅ **API Documentation** - Swagger
-- ✅ **TypeScript** - Full type safety
+This API allows users to register, login, create projects, manage tasks, and securely access their data using JWT authentication.
 
 ---
 
-## 🛠️ Tech Stack
+# ✨ Features
 
-| Category | Technology |
-|----------|------------|
-| **Runtime** | Node.js (v18+) |
-| **Language** | TypeScript |
-| **Framework** | Express.js (v5) |
-| **Database** | PostgreSQL (v15) |
-| **ORM** | TypeORM (v1.0) |
-| **Authentication** | JWT (jsonwebtoken) |
-| **Password Hashing** | bcrypt |
-| **Validation** | Zod |
-| **API Documentation** | Swagger (swagger-jsdoc, swagger-ui-express) |
-| **Testing** | Jest + Supertest |
-| **Containerization** | Docker + Docker Compose |
-| **Environment** | dotenv |
+## 🔐 Authentication
 
----
-## 🏗️ Architecture
-
-The project follows **Clean Architecture** principles with clear separation of concerns:
-┌─────────────────────────────────────────────────────────┐
-│ Routes Layer │
-│ (Define endpoints, apply middlewares, validation) │
-└─────────────────────────────────────────────────────────┘
-│
-▼
-┌─────────────────────────────────────────────────────────┐
-│ Controllers Layer │
-│ (Handle HTTP requests/responses, call services) │
-└─────────────────────────────────────────────────────────┘
-│
-▼
-┌─────────────────────────────────────────────────────────┐
-│ Services Layer │
-│ (Business logic, data manipulation, error handling) │
-└─────────────────────────────────────────────────────────┘
-│
-▼
-┌─────────────────────────────────────────────────────────┐
-│ Models Layer │
-│ (Database entities, relationships, TypeORM decorators)│
-└─────────────────────────────────────────────────────────┘
-
+* User Registration
+* User Login
+* JWT Authentication
+* Password hashing using bcrypt
+* Protected routes
+* Role Based Access Control
 
 ---
 
-## 📦 Setup & Installation
+## 📁 Projects
 
-### 📋 Prerequisites
+* Create project
+* Get authenticated user's projects
+* Get project by ID
+* Update project
+* Delete project
+* Filter projects by status
+* Pagination support
 
-- **Node.js** (v18 or higher)
-- **PostgreSQL** (v15 or higher)
-- **npm** or **yarn**
-- **Docker** (optional, for containerized setup)
+Project Status:
+
+```
+active
+inactive
+archived
+```
 
 ---
 
-### 🖥️ Local Setup
+## ✅ Tasks
 
-#### 1. Clone the Repository
+* Create task under project
+* Get project tasks
+* Get task by ID
+* Update task
+* Delete task
+* Filter tasks by status
+* Filter tasks by priority
+* Pagination support
+
+Task Status:
+
+```
+pending
+in_progress
+done
+```
+
+Task Priority:
+
+```
+low
+medium
+high
+```
+
+---
+
+# 🛠 Tech Stack
+
+| Technology | Usage                |
+| ---------- | -------------------- |
+| Node.js    | Runtime              |
+| Express.js | API Framework        |
+| TypeScript | Programming Language |
+| PostgreSQL | Database             |
+| TypeORM    | ORM                  |
+| JWT        | Authentication       |
+| bcrypt     | Password Hashing     |
+| Zod        | Validation           |
+| Jest       | Testing              |
+| Docker     | Containerization     |
+| Swagger    | API Documentation    |
+
+---
+
+# 📦 Installation
+
+## Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/AyaSalah973/Project-Task-Management-System.git
+
 cd project-management-api
+```
 
-2. Install Dependencies
-bash
+---
+
+## Install Dependencies
+
+```bash
 npm install
+```
 
-3. Configure Environment Variables
-Copy the example environment file:
+---
 
-bash
-cp .env.example .env
-Then edit .env with your database credentials:
+# ⚙️ Environment Variables
 
-env
+Create `.env` file:
+
+```env
 NODE_ENV=development
+
 PORT=5000
+
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
-DB_PASSWORD=your_password
+DB_PASSWORD=password
 DB_NAME=project_management
-JWT_SECRET=your_super_secret_key
+
+JWT_SECRET=your_secret_key
 JWT_EXPIRES_IN=7d
-4. Create Database
-Open PostgreSQL and create the database:
+```
 
-sql
-CREATE DATABASE project_management;
-5. Run Migrations
-bash
+---
+
+# 🗄 Database Setup
+
+Create PostgreSQL database:
+
+```bash
+createdb project_management
+```
+
+Run migrations:
+
+```bash
 npm run migrate
-6. (Optional) Seed Database
-bash
+```
+
+Optional seed:
+
+```bash
 npm run seed
-7. Start Development Server
-bash
+```
+
+---
+
+# ▶️ Run Project
+
+Development:
+
+```bash
 npm run dev
-The server will start at: http://localhost:5000
+```
 
-8. Build for Production
-bash
+Build:
+
+```bash
 npm run build
+```
+
+Production:
+
+```bash
 npm start
-🐳 Docker Setup
-1. Build and Start Containers
-bash
-docker compose up --build
-2. Run Migrations (Inside Container)
-bash
-docker exec -it project_api npm run migrate
-3. (Optional) Seed Database
-bash
-docker exec -it project_api npm run seed
-4. Access the API
-API: http://localhost:5000
+```
 
-Swagger Docs: http://localhost:5000/api-docs
+API:
 
-Useful Docker Commands
-bash
-# View logs
-docker logs project_api
+```
+http://localhost:5000
+```
 
-# Stop containers
-docker compose down
+---
 
-# Stop and remove volumes (data lost)
-docker compose down -v
+# 📚 Swagger Documentation
 
-# Open shell inside container
-docker exec -it project_api sh
-🔐 Environment Variables
-Variable	Description	Default	Required
-NODE_ENV	Environment (development/production)	development	❌
-PORT	Server port	5000	❌
-DB_HOST	PostgreSQL host	localhost	❌
-DB_PORT	PostgreSQL port	5432	❌
-DB_USER	PostgreSQL username	postgres	❌
-DB_PASSWORD	PostgreSQL password	postgres	✅
-DB_NAME	Database name	project_management	❌
-JWT_SECRET	JWT signing secret	default_secret	✅
-JWT_EXPIRES_IN	JWT expiration time	7d	❌
-📚 API Documentation
-Interactive Swagger documentation is available at:
+Swagger UI:
 
-text
+```
 http://localhost:5000/api-docs
-You can also import the Postman Collection from the repository.
+```
 
-🔗 API Endpoints
-🔐 Authentication
-Method	Endpoint	Description	Auth
-POST	/auth/register	Register a new user	❌
-POST	/auth/login	Login and get JWT token	❌
-Example: Register
-http
-POST /api/auth/register
-Content-Type: application/json
+Available endpoints:
 
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "123456",
-  "role": "member"  // Optional: admin or member (default: member)
-}
-Example: Login
-http
-POST /api/auth/login
-Content-Type: application/json
+```
+/auth
+/projects
+/projects/{projectId}/tasks
+```
 
-{
-  "email": "john@example.com",
-  "password": "123456"
-}
-Response:
+---
 
-json
-{
-  "success": true,
-  "data": {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "user": {
-      "id": "uuid",
-      "name": "John Doe",
-      "email": "john@example.com",
-      "role": "member"
-    }
-  },
-  "message": "Login successful"
-}
-📁 Projects
-All project endpoints require Bearer JWT token
+# 🐳 Run With Docker
 
-Method	Endpoint	Description	Query Params
-POST	/projects	Create a new project	-
-GET	/projects	Get all projects	page, limit, status, sortBy, order
-GET	/projects/:id	Get a single project	-
-PUT	/projects/:id	Update a project	-
-DELETE	/projects/:id	Delete a project	-
-Example: Create Project
-http
-POST /api/projects
-Authorization: Bearer <token>
-Content-Type: application/json
+Build containers:
 
-{
-  "title": "My New Project",
-  "description": "Project description",
-  "status": "active"  // active, inactive, archived
-}
-Example: Get All Projects (with filtering, pagination, sorting)
-http
-GET /api/projects?status=active&page=1&limit=10&sortBy=title&order=ASC
-Authorization: Bearer <token>
-Response:
+```bash
+docker compose up --build
+```
 
-json
-{
-  "success": true,
-  "data": {
-    "projects": [...],
-    "total": 25,
-    "page": 1,
-    "limit": 10
-  },
-  "message": "Projects fetched successfully"
-}
-📝 Tasks
-All task endpoints require Bearer JWT token
-Tasks are nested under projects: /projects/:projectId/tasks
+API:
 
-Method	Endpoint	Description	Query Params
-POST	/projects/:projectId/tasks	Create a new task	-
-GET	/projects/:projectId/tasks	Get all tasks for a project	page, limit, status, priority, sortBy, order
-GET	/projects/:projectId/tasks/:taskId	Get a single task	-
-PUT	/projects/:projectId/tasks/:taskId	Update a task	-
-DELETE	/projects/:projectId/tasks/:taskId	Delete a task	-
-Example: Create Task
-http
-POST /api/projects/550e8400-e29b-41d4-a716-446655440000/tasks
-Authorization: Bearer <token>
-Content-Type: application/json
+```
+http://localhost:5000
+```
 
-{
-  "title": "Implement API",
-  "description": "Build RESTful API",
-  "status": "pending",      // pending, in_progress, done
-  "priority": "high",       // low, medium, high
-  "dueDate": "2026-07-01T00:00:00.000Z"  // ISO 8601
-}
-Example: Get All Tasks (with filtering, pagination, sorting)
-http
-GET /api/projects/550e8400-e29b-41d4-a716-446655440000/tasks?status=pending&priority=high&page=1&limit=5&sortBy=dueDate&order=ASC
-Authorization: Bearer <token>
-🗄️ Database Schema
-Users Table (users)
-sql
-- id: uuid (PK)
-- name: varchar(100)
-- email: varchar(100) (unique)
-- password: text
-- role: enum (admin, member)
-- createdAt: timestamp
-- updatedAt: timestamp
-Projects Table (projects)
-sql
-- id: uuid (PK)
-- title: varchar
-- description: text (nullable)
-- status: enum (active, inactive, archived)
-- userId: uuid (FK → users.id)
-- createdAt: timestamp
-- updatedAt: timestamp
-Tasks Table (tasks)
-sql
-- id: uuid (PK)
-- title: varchar
-- description: text (nullable)
-- status: enum (pending, in_progress, done)
-- priority: enum (low, medium, high)
-- dueDate: date (nullable)
-- projectId: uuid (FK → projects.id)
-- createdAt: timestamp
-- updatedAt: timestamp
-🧪 Testing
-Run Tests
-bash
+Database:
+
+```
+PostgreSQL container
+Port: 5432
+```
+
+Stop:
+
+```bash
+docker compose down
+```
+
+Remove database volume:
+
+```bash
+docker compose down -v
+```
+
+---
+
+# 🧪 Testing
+
+Run tests:
+
+```bash
 npm test
-Test Coverage
-bash
+```
+
+Coverage:
+
+```bash
 npm run test:coverage
-Test Structure
-tests/auth.test.ts - Authentication endpoints
+```
 
-tests/project.test.ts - Project CRUD operations
+Tests:
 
-tests/task.test.ts - Task CRUD operations
+| File            | Description    |
+| --------------- | -------------- |
+| auth.test.ts    | Register/Login |
+| project.test.ts | Project CRUD   |
+| task.test.ts    | Task CRUD      |
 
-All tests are passing ✅
+---
 
-🐳 Docker
-Docker Compose Services
-Service	Port	Description
-postgres	5432	PostgreSQL database
-api	5000	Node.js API server
-Environment Variables in Docker
-Docker Compose sets these environment variables automatically:
+# 🔑 Authentication
 
-yaml
-NODE_ENV: production
-DB_HOST: postgres           # Service name, not localhost
-DB_PORT: 5432
-DB_USER: postgres
-DB_PASSWORD: postgres
-DB_NAME: project_management
-JWT_SECRET: your_super_secret_key
-JWT_EXPIRES_IN: 7d
-📁 Project Structure
-text
+Protected routes require JWT:
+
+```
+Authorization: Bearer <token>
+```
+
+---
+
+## Register
+
+```
+POST /auth/register
+```
+
+Example:
+
+```json
+{
+"name":"Aya",
+"email":"aya@test.com",
+"password":"Password@123"
+}
+```
+
+---
+
+## Login
+
+```
+POST /auth/login
+```
+
+Response:
+
+```json
+{
+"success":true,
+"data":{
+  "token":"JWT_TOKEN"
+}
+}
+```
+
+---
+
+# 📌 API Endpoints
+
+## Authentication
+
+| Method | Endpoint       | Description   |
+| ------ | -------------- | ------------- |
+| POST   | /auth/register | Register user |
+| POST   | /auth/login    | Login user    |
+
+---
+
+# Projects
+
+| Method | Endpoint      | Description    |
+| ------ | ------------- | -------------- |
+| POST   | /projects     | Create project |
+| GET    | /projects     | Get projects   |
+| GET    | /projects/:id | Get project    |
+| PUT    | /projects/:id | Update project |
+| DELETE | /projects/:id | Delete project |
+
+---
+
+## Projects Query Parameters
+
+| Parameter | Type   | Description                |
+| --------- | ------ | -------------------------- |
+| status    | string | active, inactive, archived |
+| page      | number | Page number                |
+| limit     | number | Items per page             |
+
+Example:
+
+```
+GET /projects?page=1&limit=10&status=active
+```
+
+---
+
+# Tasks
+
+| Method | Endpoint                           | Description |
+| ------ | ---------------------------------- | ----------- |
+| POST   | /projects/:projectId/tasks         | Create task |
+| GET    | /projects/:projectId/tasks         | Get tasks   |
+| GET    | /projects/:projectId/tasks/:taskId | Get task    |
+| PUT    | /projects/:projectId/tasks/:taskId | Update task |
+| DELETE | /projects/:projectId/tasks/:taskId | Delete task |
+
+---
+
+## Tasks Query Parameters
+
+| Parameter | Type   | Description                |
+| --------- | ------ | -------------------------- |
+| status    | string | pending, in_progress, done |
+| priority  | string | low, medium, high          |
+| page      | number | Page number                |
+| limit     | number | Items per page             |
+
+Example:
+
+```
+GET /projects/id/tasks?status=pending&priority=high
+```
+
+---
+
+# 👥 Roles & Permissions
+
+| Role   | Permissions                   |
+| ------ | ----------------------------- |
+| Admin  | Access all projects and tasks |
+| Member | Access own projects and tasks |
+
+Default role:
+
+```
+member
+```
+
+---
+
+# ❌ Error Response
+
+All errors follow:
+
+```json
+{
+ "success":false,
+ "message":"Error message"
+}
+```
+
+---
+
+# HTTP Status Codes
+
+| Code | Description      |
+| ---- | ---------------- |
+| 200  | Success          |
+| 201  | Created          |
+| 400  | Validation Error |
+| 401  | Unauthorized     |
+| 403  | Forbidden        |
+| 404  | Not Found        |
+| 409  | Conflict         |
+| 500  | Server Error     |
+
+---
+
+# 📂 Project Structure
+
+```
 project-management-api/
+
+src/
 │
-├── src/
-│   ├── config/
-│   │   ├── database.ts          # TypeORM configuration
-│   │   └── env.ts               # Environment variables
-│   │
-│   ├── modules/
-│   │   ├── auth/
-│   │   │   ├── auth.controller.ts
-│   │   │   ├── auth.routes.ts
-│   │   │   ├── auth.service.ts
-│   │   │   ├── auth.types.ts
-│   │   │   └── auth.validator.ts
-│   │   ├── users/
-│   │   │   └── user.model.ts
-│   │   ├── projects/
-│   │   │   ├── project.controller.ts
-│   │   │   ├── project.model.ts
-│   │   │   ├── project.routes.ts
-│   │   │   ├── project.service.ts
-│   │   │   ├── project.types.ts
-│   │   │   └── project.validator.ts
-│   │   └── tasks/
-│   │       ├── task.controller.ts
-│   │       ├── task.model.ts
-│   │       ├── task.routes.ts
-│   │       ├── task.service.ts
-│   │       ├── task.types.ts
-│   │       └── task.validator.ts
-│   │
-│   ├── middleware/
-│   │   ├── auth.middleware.ts
-│   │   ├── error.middleware.ts
-│   │   └── validation.middleware.ts
-│   │
-│   ├── utils/
-│   │   ├── ApiError.ts
-│   │   ├── bcrypt.ts
-│   │   ├── jwt.ts
-│   │   ├── params.ts
-│   │   └── response.ts
-│   │
-│   ├── docs/
-│   │   └── swagger.ts
-│   │
-│   ├── routes/
-│   │   └── index.ts
-│   │
-│   ├── app.ts
-│   └── server.ts
+├── config/
+│   ├── database.ts
+│   └── env.ts
+│
+├── modules/
+│
+│   ├── auth/
+│   │   ├── controller
+│   │   ├── service
+│   │   ├── routes
+│   │   └── validator
+│
+│   ├── users/
+│   │   └── user.model.ts
+│
+│   ├── projects/
+│   │   ├── project.controller.ts
+│   │   ├── project.service.ts
+│   │   ├── project.model.ts
+│   │   └── routes.ts
+│
+│   └── tasks/
+│       ├── task.controller.ts
+│       ├── task.service.ts
+│       ├── task.model.ts
+│       └── routes.ts
+│
+├── middleware/
+│   ├── auth.middleware.ts
+│   ├── error.middleware.ts
+│   └── validation.middleware.ts
+│
+├── utils/
+│   ├── jwt.ts
+│   ├── bcrypt.ts
+│   └── response.ts
 │
 ├── migrations/
-│   ├── 1730000000000-CreateUsersTable.ts
-│   ├── 1730000000001-CreateProjectsTable.ts
-│   └── 1730000000002-CreateTasksTable.ts
-│
 ├── seeders/
-│   └── userSeeder.ts
-│
 ├── tests/
-│   ├── setup.ts
-│   ├── auth.test.ts
-│   ├── project.test.ts
-│   └── task.test.ts
-│
-├── docker-compose.yml
-├── Dockerfile
-├── .env.example
-├── .gitignore
-├── package.json
-├── tsconfig.json
-├── jest.config.js
-├── nodemon.json
-└── README.md
-🎯 Bonus Features
-This implementation includes all bonus points:
 
-Feature	Status
-Pagination	✅ Implemented
-Sorting	✅ Dynamic sorting on list endpoints
-Role-Based Access Control	✅ Admin/Member with different permissions
-Unit Tests	✅ 100% passing with Jest
-Docker Compose	✅ Production-ready setup
-TypeScript	✅ Full type safety
-🤝 Contributing
-Fork the repository
+Dockerfile
+docker-compose.yml
+package.json
+README.md
+```
 
-Create a feature branch (git checkout -b feature/amazing-feature)
+---
 
-Commit your changes (git commit -m 'Add amazing feature')
+# 🧱 Architecture
 
-Push to the branch (git push origin feature/amazing-feature)
+Layered Architecture:
 
-Open a Pull Request
+```
+Routes
+   ↓
+Controllers
+   ↓
+Services
+   ↓
+Models
+   ↓
+Database
+```
+
+---
+
+# 🗃 Database
+
+Database schema is managed using TypeORM migrations.
+
+`synchronize` is disabled to prevent automatic schema changes.
+
+Migrations:
+
+```bash
+npm run migrate
+```
+
+Generate migration:
+
+```bash
+npm run migration:generate
+```
 
